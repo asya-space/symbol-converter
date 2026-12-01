@@ -199,9 +199,9 @@ window.addEventListener('DOMContentLoaded', () => {
     })
 
     swapBtn.addEventListener('click', () => {
-        const acc = srcEl.value; // safe current value
-        srcEl.value = destinationEl.value; // where to provide value
-        destinationEl.value = acc; // write acc into second field (destination)    
+        const acc = srcEl.value;                        // safe current value
+        srcEl.value = destinationEl.value;              // where to provide value
+        destinationEl.value = acc;                      // write acc into second field (destination)    
         
         highlightButton(srcPresets, srcEl.value);
         highlightButton(destPresets, destinationEl.value);
