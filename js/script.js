@@ -1,4 +1,7 @@
 'use strict'
+import { initStarsBackground } from "./canvas.js";
+initStarsBackground();
+
 window.addEventListener('DOMContentLoaded', () => {
     const data = {
         BINARY: '01',
@@ -76,7 +79,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
     // UI
     const $ = selector => document.querySelector(selector),
-          srcEl = $('#initAlphabet'), // input string
+          //inputEl = $(#initAlphabet),
+          srcEl = $('#Alphabet'), // input string
           destinationEl = $('#targetAlphabet'),
           outputEl = $('#output'),
           statusEl = $('#status');
@@ -190,7 +194,6 @@ window.addEventListener('DOMContentLoaded', () => {
         const detectedValue = detectAlphabet(srcEl.value);
 
         if (detectedValue) {
-            srcEl.value = detectedValue;
             highlightButton(srcPresets, detectedValue);
         } else {
             highlightButton(srcPresets, '');
