@@ -7,52 +7,55 @@
         <title>Universal Converter</title>
     </head>
     <body>
-        <main class="wrap">
-            <div>
-                <h1>Universal Base Converter</h1>
-                <p class="lead">Conversion between <strong>any</strong> alphabet (numbers, letters, emoji, etc.).</p>
-                <p class="lead">Works on <code>BigInt</code>.</p>
-            </div>
-
-            <div class="card">
-                <h2 class="title">Input string/ Original alphabet</h2>
-                <label for="initAlphabet"></label>
-                <textarea id="initAlphabet" placeholder="e.g. hello or 101010 or 😍😊" rows="2"></textarea>
-                <div class="presets" id="srcPresets"></div>
-
-                <div class="row">
+        <main class="main">
+            <canvas id="stars"></canvas>
+                <div class="wrap">
                     <div>
-                        <h2 class="title">Target alphabet</h2>
-                        <label for="targetAlphabet"></label>
-                        <textarea id="targetAlphabet" placeholder="e.g. 01" rows="2"></textarea>
-                        <div class="presets" id="destinationPresets"></div>
+                        <h1>Universal Base Converter</h1>
+                        <p class="lead">Conversion between <strong>any</strong> alphabet (numbers, letters, emoji, etc.).</p>
+                        <p class="lead">Works on <code>BigInt</code>.</p>
                     </div>
-                </div>
 
-                <div class="presets btn-row" style="margin-top: 14px">
-                    <button class="btn primary" id="convertBtn">Convert [Enter]</button>
-                    <button class="btn ghost" id="swapBtn" title="Swap alphabets">swap ↔</button>
-                    <button class="btn ghost" id="copyBtn" title="Copy the result">Copy the result</button>
-                </div>
+                    <div class="card">
+                        <h2 class="title">Input string/ Original alphabet</h2>
+                        <label for="initAlphabet"></label>
+                        <textarea id="initAlphabet" placeholder="e.g. hello or 101010 or 😍😊" rows="2"></textarea>
+                        <div class="presets" id="srcPresets"></div>
 
-                <p class="hint note">Note: alphabet symbols must be unique. Input can be done with emoji. An example of emoji alphabet is in presets.</p>
-            </div>
+                        <div class="row">
+                            <div>
+                                <h2 class="title">Target alphabet</h2>
+                                <label for="targetAlphabet"></label>
+                                <textarea id="targetAlphabet" placeholder="e.g. 01" rows="2"></textarea>
+                                <div class="presets" id="destinationPresets"></div>
+                            </div>
+                        </div>
 
-            <div class="card">
-                <h3 class="result-title">Result</h3>
-                <div class="result">
-                    <div id="output" class="out">
-                        <div>
-                            <p class="hint">Last status:</p>
-                            <p id="status" class="hint" style="font-weight: 600">—</p>
+                        <div class="presets btn-row" style="margin-top: 14px">
+                            <button class="btn primary" id="convertBtn">Convert [Enter]</button>
+                            <button class="btn ghost" id="swapBtn" title="Swap alphabets">swap ↔</button>
+                            <button class="btn ghost" id="copyBtn" title="Copy the result">Copy the result</button>
+                        </div>
+
+                        <p class="hint note">Note: alphabet symbols must be unique. Input can be done with emoji. An example of emoji alphabet is in presets.</p>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="result-title">Result</h3>
+                        <div class="result">
+                            <div id="output" class="out">
+                                <div>
+                                    <p class="hint">Last status:</p>
+                                    <p id="status" class="hint" style="font-weight: 600">—</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
         </main>
         <footer class="footer">
             <p>Press <span class="kbd">Enter</span> for conversion. Large numbers and arbitrary alphabets are supported :)</p>
         </footer>
-        <script src="js/script.js"></script>
+        <script type="module" src="js/script.js"></script>
     </body>
 </html>
