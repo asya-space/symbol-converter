@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="src/css/style.css">
         <title>Universal Converter</title>
     </head>
     <body>
@@ -16,18 +16,19 @@
                         <p class="lead">Works on <code>BigInt</code>.</p>
                     </div>
 
-                    <div class="card">
-                        <h2 class="title">Input string/ Original alphabet</h2>
-                        <label for="initAlphabet"></label>
-                        <textarea id="initAlphabet" placeholder="e.g. hello or 101010 or 😍😊" rows="2"></textarea>
-                        <div class="presets" id="srcPresets"></div>
+                    <div class="card relative">
+                        <img class="hat" src="assets/img/christmas-hat.png" alt="christmas-hat">
+                        <h2 class="title">Input string / Original alphabet</h2>
+                        <label for="input"></label>
+                        <textarea id="input" placeholder="e.g. hello or 101010 or 😍😊" rows="2"></textarea>
+                        <div class="presets" id="presets"></div>
 
                         <div class="row">
                             <div>
                                 <h2 class="title">Target alphabet</h2>
                                 <label for="targetAlphabet"></label>
                                 <textarea id="targetAlphabet" placeholder="e.g. 01" rows="2"></textarea>
-                                <div class="presets" id="destinationPresets"></div>
+                                <div class="presets" id="targetPresets"></div>
                             </div>
                         </div>
 
@@ -40,7 +41,7 @@
                         <p class="hint note">Note: alphabet symbols must be unique. Input can be done with emoji. An example of emoji alphabet is in presets.</p>
                     </div>
 
-                    <div class="card">
+                    <div class="card relative">
                         <h3 class="result-title">Result</h3>
                         <div class="result">
                             <div id="output" class="out">
@@ -50,12 +51,13 @@
                                 </div>
                             </div>
                         </div>
+                        <img class="pic" src="assets/img/small-gift.png" alt="Christmas skeleton with a gift box">
                     </div>
                 </div>
         </main>
         <footer class="footer">
             <p>Press <span class="kbd">Enter</span> for conversion. Large numbers and arbitrary alphabets are supported :)</p>
         </footer>
-        <script type="module" src="js/script.js"></script>
+        <script type="module" src="src/js/script.js"></script>
     </body>
 </html>
