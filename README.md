@@ -1,43 +1,57 @@
-# 🌐 Universal Base Converter
+# 🌐 
+Universal Alphabet Converter
 
-<p>A small web app to convert strings between <b>arbitrary alphabets</b>.<br> 
-It supports classic numeral systems (binary, octal, decimal, hex) and custom alphabets — including <b>letters, symbols, and even emoji</b>.<br>  
-Built in pure JavaScript, no frameworks. Uses <b>BigInt</b> for large numbers.</p>
+<p>A web-based converter that transforms values between different alphabet systems, including binary, octal, decimal, hexadecimal, text, alphanumeric sets, and even emoji alphabets.</p>
+<p>I spent a long time solving a Codewars kata about base conversion, got curious about the idea, and ended up turning that algorithm into a full web application.</p>
+<img width="100%" height="886" alt="image" src="https://github.com/user-attachments/assets/3c1c36c6-9b7f-43f9-80da-01aaaf609031" />
 
-<img width="2263" height="1235" alt="image" src="https://github.com/user-attachments/assets/15da118a-6642-4e32-9112-e02dac8b3767" />
 
 
 ## ✨ Features
 
-- 🔢 Convert between any symbols, words, digits, etc:
-  - Binary, Octal, Decimal, Hex
-  - Alphabetic (lowercase, uppercase, mixed)
-  - Alphanumeric
-  - Custom emoji-based alphabets
-- ⚡ Works with large values (`BigInt`-based implementation)
-- 🎨 Minimal UI with responsive design
-- 📋 One-click copy to clipboard
-- ⌨️ Press **Enter** to run conversion
+- 🔢 Convert between multiple predefined alphabets
+- ⚡ Automatic source alphabet detection
+- 📋 Support for very large values using JavaScript BigInt
+- 👍 Copy results directly to clipboard
+- 🤳🏼 Responsive and interactive UI
+- 🙂‍↔️ Emoji alphabet conversion
+- 🎨 Animated star background built with HTML Canvas
+
+  <br>
+  
+## ⚙️ Tech Stack
+
+- HTML5
+- CSS3
+- Vanilla JavaScript (ES Modules)
+- Canvas API
+- BigInt
+
+<br>
+
+## How it works
+
+<p>The converter treats each alphabet as a unique numeral system. Input data is first converted into an internal decimal representation using BigInt and then transformed into the target alphabet.</p>
+
+<p>Because the conversion logic is based on custom alphabets, the application can work with traditional numeral systems as well as arbitrary character sets such as text-based alphabets and emojis.</p>
 
 ---
 Deploy: [Click me!](https://asya-space.github.io/symbol-converter/)
-## 🚀 Demo
-
-Paste any input, define **source alphabet** and **target alphabet**, then click **Convert**.
 
 Example:
-```js
-// Binary -> Decimal
-convert("101010", "01", "0123456789"); 
-// → "42"
+```
+hello
+↓
+316027a
+↓
+hello
+```
 
-// Alphabet -> Hex
-convert("hello", "abcdefghijklmnopqrstuvwxyz", "0123456789abcdef");
-// → "320048"
+The original value can be restored by converting back to the original alphabet.
 
-// Emoji alphabet
-const emoji = "🙂🙃😊😇😉😍😘😎😭😡";
-<img width="750" height="722" alt="image" src="https://github.com/user-attachments/assets/5490f1dc-286f-4727-a70d-2a02e3728087" />
+## Future Improvements
 
-convert("😍😊", emoji, "0123456789");
-// → "4405"
+- Custom user-defined alphabets
+- Conversion history
+- Saved presets
+- Additional visual themes
