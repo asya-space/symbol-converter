@@ -1,0 +1,28 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# JetBrains IDEs
+.idea/
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# Node.js (if you add npm later)
+node_modules/
+
+# Build folders
+dist/
+build/
+
+# Coverage reports
+coverage/
+
+# files
+/js/innerData(comments).js
