@@ -10,6 +10,7 @@ window.addEventListener('DOMContentLoaded', () => {
         HEX: '0123456789abcdef',
         ALPHA: 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ',
         ALPHA_NUM: '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ',
+        TEXT: 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,!?;:-()[]{}"\'',
         EMOJI: '🙂🙃😊😇😉😍😘😎😭😡'
     };
 
@@ -80,12 +81,12 @@ window.addEventListener('DOMContentLoaded', () => {
     // UI
     const $ = selector => document.querySelector(selector),
           input = $('#input'),
-
+          targetAlphabetEl = $('#targetAlphabet'),
           output = $('#output'),
-          status = $('#status');
+          statusHint = $('#status');
     
     let sourceAlphabet = alphabet.ALPHA; // from alphabet
-    let targetAlphabet = alphabet.HEX; // to alphabet (which one?)
+    let targetAlphabet = alphabet.HEX; // to alphabet
 
     const presets = $('#presets'),
       targetAlphabetPresets = $('#targetPresets'),
@@ -107,12 +108,16 @@ window.addEventListener('DOMContentLoaded', () => {
                             value: alphabet.HEX 
                         },
                         {
-                            label: 'Alphabet (any letters, upper and lower)',
+                            label: 'Alphabet (just letters, upper and lower)',
                             value: alphabet.ALPHA
                         },
                         {
                             label: 'Alphanumeric',
                             value: alphabet.ALPHA_NUM
+                        },
+                        {
+                            label: 'Convert any normal text',
+                            value: alphabet.TEXT
                         },
                         {
                             label: 'Emoji (10)',
@@ -149,6 +154,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     renderPresetRow(targetAlphabetPresets, value => {
         targetAlphabet = value;
+        targetAlphabetEl.value = value;
         startConvert();
     });
 
@@ -177,15 +183,15 @@ window.addEventListener('DOMContentLoaded', () => {
 
     function startConvert() {
         output.classList.remove('error');
-        status.textContent = '_';
+        statusHint.textContent = '_';
         try {
             const enterValue = convert(input.value, sourceAlphabet, targetAlphabet);
             output.textContent = enterValue;
-            status.textContent = 'Cool!';
+            statusHint.textContent = 'Cool!';
         } catch(e) {
             output.textContent = e.message || String(e);
             output.classList.add('error');
-            status.textContent = 'Error :(';
+            statusHint.textContent = 'Error :(';
         }
     };
 
@@ -195,6 +201,7 @@ window.addEventListener('DOMContentLoaded', () => {
         const detectedValue = detectAlphabet(input.value);
 
         if (detectedValue) {
+            sourceAlphabet = detectedValue;
             highlightButton(presets, detectedValue);
         } else {
             highlightButton(presets, '');
@@ -207,8 +214,8 @@ window.addEventListener('DOMContentLoaded', () => {
         sourceAlphabet = targetAlphabet;            // where to provide value
         targetAlphabet = acc;                       // write acc into second field (destination)    
         
-        highlightButton(presets, sourceAlphabet.value);
-        highlightButton(targetAlphabetPresets, targetAlphabet.value);
+        highlightButton(presets, sourceAlphabet);
+        highlightButton(targetAlphabetPresets, targetAlphabet);
 
         startConvert();
     });
@@ -217,9 +224,9 @@ window.addEventListener('DOMContentLoaded', () => {
         try {
             // browser API
             await navigator.clipboard.writeText(output.textContent || '');
-            status.textContent = 'Copied';
+            statusHint.textContent = 'Copied';
         } catch {
-            status.textContent = 'Copy failed';
+            statusHint.textContent = 'Copy failed';
         }
     });
 
